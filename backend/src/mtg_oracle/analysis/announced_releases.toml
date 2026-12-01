@@ -1,0 +1,106 @@
+# Announced products that Scryfall does not fully show yet.
+# Edit this file when new products or precons are announced; the next
+# `mtg-oracle predict` picks the changes up.
+#
+# Per release:
+#   released_at   expected release date
+#   announced_at  when we learned about it: its effect on predictions starts here
+#   confidence    "confirmed" or "speculated" (speculated entries only appear in
+#                 the release calendar and never affect scores)
+#   set_codes     Scryfall set codes, once Scryfall lists the set
+# Per precon (all optional except name):
+#   colors        color identity, letters from WUBRG
+#   commanders    commander names; once Scryfall shows them, their rules text is
+#                 used and the theme fields below are ignored
+#   tribes        creature types the deck is about (e.g. "Merfolk")
+#   themes        names from THEMES in analysis/releases.py (e.g. "tokens")
+#   keywords      keyword abilities the deck is about (e.g. "Flying")
+
+[[release]]
+name = "Nauctis: The Sunken Realm"
+set_codes = ["nau", "nac"]
+released_at = 2027-02-05
+announced_at = 2026-12-01
+confidence = "confirmed"
+precon_count = 4
+source = "Provided by the user on 2026-12-01"
+
+  [[release.precon]]
+  name = "Seal the Deal"
+  colors = "RW"
+  commanders = ["Gallorte"]
+
+  [[release.precon]]
+  name = "Merfolk Regiment"
+  colors = "GWU"
+  commanders = ["Captain Hanno Corolean"]
+  tribes = ["Merfolk"]
+
+  [[release.precon]]
+  name = "Blood in the Water"
+  colors = "UR"
+  commanders = ["Shredmouth"]
+
+  [[release.precon]]
+  name = "Terrors of the Abyss"
+  colors = "BGU"
+  commanders = ["The Ignoble Serpent", "Zekes"]
+
+[[release]]
+name = "Marvel: Darkhold Destiny"
+set_codes = ["mdd", "mdc"]
+released_at = 2027-04-09
+announced_at = 2026-12-01
+confidence = "confirmed"
+precon_count = 4
+source = "Provided by the user on 2026-12-01"
+
+  [[release.precon]]
+  name = "Strange Academy"
+  colors = "WUB"
+  commanders = ["Stephen Strange"]
+
+  [[release.precon]]
+  name = "Gods of Asgard"
+  colors = "RGW"
+  commanders = ["Thor"]
+
+  [[release.precon]]
+  name = "Lords of Hel"
+  colors = "BR"
+  commanders = ["Hela", "Dormammu"]
+
+  [[release.precon]]
+  name = "Fourth precon (an arcane Marvel character, not yet revealed)"
+
+[[release]]
+name = "Kamigawa: Titanbreach"
+released_at = 2027-06-04
+announced_at = 2026-12-01
+confidence = "confirmed"
+precon_count = 4
+source = "Provided by the user on 2026-12-01; commanders not yet revealed"
+
+[[release]]
+name = "Universes Beyond set (unnamed; speculated to be Star Wars)"
+released_at = 2027-08-06
+announced_at = 2026-12-01
+confidence = "speculated"
+precon_count = 4
+source = "Provided by the user on 2026-12-01"
+
+[[release]]
+name = "Zhalfir"
+released_at = 2027-10-01
+announced_at = 2026-12-01
+confidence = "confirmed"
+precon_count = 4
+source = "Provided by the user on 2026-12-01; return of the Zhalfirin storyline"
+
+[[release]]
+name = "Universes Beyond set (unnamed; speculated to be Warhammer 40,000)"
+released_at = 2027-11-19
+announced_at = 2026-12-01
+confidence = "speculated"
+precon_count = 4
+source = "Provided by the user on 2026-12-01"

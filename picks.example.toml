@@ -1,0 +1,17 @@
+# Copy to my-picks.toml (not committed to git) and list your purchases.
+# `mtg-oracle picks` replays each one against the model.
+
+[[pick]]
+card = "Nicol Bolas, Dragon-God"   # English name, as on Scryfall
+set_code = "war"                   # Scryfall set code
+collector_number = "207"
+finish = "normal"                  # normal, foil or etched
+language = "pt"                    # the copy you own (prices are for English copies)
+bought_at = 2026-10-01
+quantity = 4
+price_paid = 21.89                 # per copy
+currency = "BRL"
+observed_price = 79.99             # optional: a current price you checked
+observed_at = 2026-12-01
+observed_source = "LigaMagic, cheapest listing"
+notes = ""

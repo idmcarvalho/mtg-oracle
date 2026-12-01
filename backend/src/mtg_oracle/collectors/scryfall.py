@@ -16,7 +16,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from mtg_oracle.db import upsert
-from mtg_oracle.http import download, save_json_bytes
+from mtg_oracle.http import download, fetch, save_json_bytes
 
 log = logging.getLogger(__name__)
 
@@ -27,7 +27,7 @@ SET_COLUMNS = ("code", "name", "set_type", "released_at", "card_count", "parent_
 CARD_COLUMNS = (
     "id", "oracle_id", "name", "set_code", "collector_number", "rarity", "type_line",
     "mana_cost", "cmc", "colors", "color_identity", "legalities", "edhrec_rank",
-    "reserved", "released_at",
+    "reserved", "released_at", "oracle_text", "keywords", "previewed_at",
 )
 PRICE_COLUMNS = ("day", "card_id", "source", "price_type", "finish", "currency", "price")
 PRICE_KEY = ("card_id", "source", "price_type", "finish", "currency", "day")
@@ -77,7 +77,18 @@ def card_row(c: dict) -> tuple:
         c.get("edhrec_rank"),
         c.get("reserved", False),
         c.get("released_at"),
+        oracle_text(c),
+        c.get("keywords", []),
+        (c.get("preview") or {}).get("previewed_at"),
     )
+
+
+def oracle_text(c: dict) -> str | None:
+    """Rules text; double-faced cards join their faces with a // line."""
+    if "oracle_text" in c:
+        return c["oracle_text"]
+    texts = [f.get("oracle_text", "") for f in c.get("card_faces") or []]
+    return "\n//\n".join(texts) if texts else None
 
 
 def price_rows(c: dict, day: str) -> list[tuple]:
@@ -105,8 +116,7 @@ def _bulk_cards(client: httpx.Client, info: dict, day_dir: Path) -> Iterator[dic
 
 
 def collect_sets(conn: psycopg.Connection, client: httpx.Client, raw_dir: Path, today: date) -> int:
-    response = client.get(SETS_URL)
-    response.raise_for_status()
+    response = fetch(client, SETS_URL)
     save_json_bytes(response.content, raw_dir / "scryfall" / today.isoformat() / "sets.json.gz")
     rows = [set_row(s) for s in response.json()["data"]]
     return upsert(conn, "sets", SET_COLUMNS, ("code",), rows, touch_updated_at=True)
@@ -116,9 +126,7 @@ def collect_cards(
     conn: psycopg.Connection, client: httpx.Client, raw_dir: Path, today: date
 ) -> tuple[int, int]:
     """Download the default-cards bulk file, upsert paper cards and their prices for that day."""
-    meta = client.get(BULK_URL)
-    meta.raise_for_status()
-    info = meta.json()
+    info = fetch(client, BULK_URL).json()
     day = info["updated_at"][:10]
     cards, prices = [], []
     for c in _bulk_cards(client, info, raw_dir / "scryfall" / today.isoformat()):
