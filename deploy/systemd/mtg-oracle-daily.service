@@ -1,0 +1,11 @@
+[Unit]
+Description=MTG Oracle daily data collection
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@/backend
+EnvironmentFile=-@REPO@/.env
+ExecStartPre=/usr/bin/docker compose -f @REPO@/docker-compose.yml up -d --wait
+ExecStart=@REPO@/backend/.venv/bin/mtg-oracle collect daily

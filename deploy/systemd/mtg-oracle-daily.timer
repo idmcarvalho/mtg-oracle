@@ -1,0 +1,12 @@
+[Unit]
+Description=Run MTG Oracle daily data collection after Scryfall's bulk update
+
+[Timer]
+# Scryfall refreshes its bulk files around 10:00 UTC.
+OnCalendar=*-*-* 11:30:00 UTC
+RandomizedDelaySec=10min
+# Run at the next start if the computer was off at the scheduled time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
