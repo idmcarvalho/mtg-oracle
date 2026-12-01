@@ -9,6 +9,7 @@ import httpx
 import psycopg
 
 from mtg_oracle.db import upsert
+from mtg_oracle.http import fetch
 
 URL = (
     "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
@@ -33,9 +34,7 @@ def fetch_rates(client: httpx.Client, start: date, end: date) -> list[tuple]:
         f"?@dataInicial='{start.strftime(fmt)}'&@dataFinalCotacao='{end.strftime(fmt)}'"
         "&$format=json&$select=cotacaoCompra,cotacaoVenda,dataHoraCotacao"
     )
-    response = client.get(URL + query)
-    response.raise_for_status()
-    return rate_rows(response.json())
+    return rate_rows(fetch(client, URL + query).json())
 
 
 def collect_rates(conn: psycopg.Connection, client: httpx.Client, start: date, end: date) -> int:
